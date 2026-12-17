@@ -1,0 +1,5 @@
+[
+  {"event":"ConsoleLogin","time":"2026-01-01T10:00:00Z","user":"demo-user","source":"signin.amazonaws.com","domain":"Identity & Access","risk":35,"anomaly":false,"anomaly_reason":"Routine sample login.","cost_per_day":0,"cost_reason":"No estimated cost.","mitre_tactic":"None classified","active_level":1},
+  {"event":"GetBucketPolicy","time":"2026-01-01T09:55:00Z","user":"demo-reviewer","source":"s3.amazonaws.com","domain":"Data Exposure","risk":15,"anomaly":false,"anomaly_reason":"Sample read-only policy review.","cost_per_day":0,"cost_reason":"No estimated cost.","mitre_tactic":"None classified","active_level":1},
+  {"event":"UpdateTrail","time":"2026-01-01T09:40:00Z","user":"demo-admin","source":"cloudtrail.amazonaws.com","domain":"Logging & Audit","risk":65,"anomaly":true,"anomaly_reason":"Unusual logging configuration change in the example.","cost_per_day":0,"cost_reason":"No estimated cost.","mitre_tactic":"Defense Evasion (review category)","active_level":2}
+]
