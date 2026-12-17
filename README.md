@@ -24,6 +24,13 @@ AWSGuard brings a conversational assistant, page-aware instructions, an audit-ev
 
 The walkthrough shows **Autopilot** beside the AWS console. The sidebar takes the goal, offers **Hierarchical**, **Multi-Agent**, and **Simple** planner modes, and displays the current step. The overlay calls out the control to use next. The recording follows the flow from the console home page to S3, then **Create bucket** and the bucket settings form. The user follows the directions in the console.
 
+| Console screen | What the user sees |
+| --- | --- |
+| **Console home** | Enter the private-bucket goal in Autopilot. The first instruction directs the user to S3. |
+| **S3 bucket list** | The guidance moves to the bucket creation flow as the user navigates. |
+| **Create bucket form** | The overlay highlights the current field or button while the sidebar keeps the goal and step visible. |
+| **Final review** | The overlay points to **Create bucket**. The user reviews the settings and decides whether to submit. |
+
 ## Architecture
 
 ```mermaid
@@ -48,3 +55,20 @@ python -m uvicorn demo:app --host 127.0.0.1
 ```
 
 Open [the interactive API docs](http://127.0.0.1:8000/docs). Try `GET /status`, `GET /events`, and `GET /threat-summary`. Run `python -m unittest -v` to repeat the four local demo checks. Sample risk scores are illustrative; live AWS, Redis, and Gemini are not part of this demo.
+
+### Example event from the demo
+
+`GET /events` returns a list of **synthetic** audit events. Here are selected fields from one record in [the sample dataset](sample_events.json):
+
+```json
+{
+  "event": "UpdateTrail",
+  "source": "cloudtrail.amazonaws.com",
+  "domain": "Logging & Audit",
+  "risk": 65,
+  "anomaly": true,
+  "anomaly_reason": "Unusual logging configuration change in the example."
+}
+```
+
+The example shows how the feed pairs a risk score with a reason a reviewer can act on. It does not report activity from a real AWS account.
