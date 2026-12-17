@@ -1,32 +1,50 @@
-# AWSGuard | Cloud Security Guardian
+<div align="center">
 
-A B.Tech final-year project by Mohammad Areeb Ruafi and collaborators. AWSGuard explored how a Chrome extension and a FastAPI backend could help AWS learners understand security events, account activity, and risky console settings.
+# AWSGuard
+### AWS guidance, activity monitoring, and security checks in one Chrome sidebar
 
-This repository is a **read-only portfolio edition**. It preserves the event and summary response shapes from the original backend and includes the original browser warning patterns for reference. The API runs on synthetic events only and never connects to an AWS account. The warning patterns are not a standalone Chrome extension.
+**Chat · Autopilot · Events · Security**
 
-## Run locally
+[Product workflows](#product-workflows) · [S3 walkthrough](#walkthrough-create-a-private-s3-bucket) · [Architecture](#architecture) · [Run the public demo](#run-the-public-demo)
+
+</div>
+
+AWSGuard brings a conversational assistant, page-aware instructions, an audit-event feed, and security reviews into the AWS Management Console sidebar. Learn how to complete a task, see what changed, and understand which settings need a closer look.
+
+## Product workflows
+
+| Feature | What it does | Example |
+| --- | --- | --- |
+| **Chat** | Answers AWS questions and uses the current console context to guide the conversation. | Ask why a bucket should stay private, what a warning means, or what to check before granting access. Follow up in the same sidebar. |
+| **Autopilot** | Turns a goal into a console walkthrough. Highlights relevant controls and shows what to do next as the user navigates. | Enter **Create a private S3 bucket**, select **Guide me through this**, and follow the prompts from the console home page into S3 and the bucket creation form. |
+| **Events** | Reads activity from CloudTrail and surfaces events and risk signals for review. | See what action occurred, when it happened, and why it was flagged. |
+| **Security** | Reviews settings that could expose data or grant more access than intended. | Review S3 public access and the scope of a bucket policy or IAM permission before granting access. Never paste secret keys into chat. |
+
+## Walkthrough: Create a private S3 bucket
+
+The walkthrough shows **Autopilot** beside the AWS console. The sidebar takes the goal, offers **Hierarchical**, **Multi-Agent**, and **Simple** planner modes, and displays the current step. The overlay calls out the control to use next. The recording follows the flow from the console home page to S3, then **Create bucket** and the bucket settings form. The user follows the directions in the console.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["AWS Management Console"] <--> B["Chrome sidebar and overlays"]
+    B <--> C["FastAPI backend"]
+    C --> D["Chat, guided planning, and security review"]
+    E["CloudTrail activity"] --> F["Event collection and risk scoring"]
+    F --> G["Redis event and profile storage"]
+    G --> C
+    H["Gemini and AWS documentation retrieval"] --> D
+    H --> F
+```
+
+## Run the public demo
+
+This repository currently runs the **read-only Events demo** with synthetic data. It does not sign in to AWS or run the original Chrome extension, Chat, or Autopilot.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m uvicorn demo:app --host 127.0.0.1
 ```
 
-Open [the local interactive API docs](http://127.0.0.1:8000/docs). No credentials, Redis server, or AI account are required.
-
-| Endpoint | What it shows |
-| --- | --- |
-| `GET /status` | Whether the API is in sample-data mode |
-| `GET /events` | Recent synthetic security events and illustrative risk scores |
-| `GET /threat-summary` | Counts by event category and highest sample activity level |
-
-## How it fits the original project
-
-The original prototype used a Chrome sidebar, FastAPI, AWS CloudTrail, Redis, and Google Gemini. In this edition, a small JSON fixture replaces the external services so anyone can inspect the reporting API without connecting an account. Sample risk and cost values are illustrative, not measured results.
-
-This edition does not include credential onboarding, live polling, agentic workflows, or attack simulation. Live integrations and the complete browser-extension flow were not verified. No live deployment is provided.
-
-## Check the demo
-
-```sh
-python -m unittest -v
-```
+Open [the interactive API docs](http://127.0.0.1:8000/docs). Try `GET /status`, `GET /events`, and `GET /threat-summary`. Run `python -m unittest -v` to repeat the four local demo checks. Sample risk scores are illustrative; live AWS, Redis, and Gemini are not part of this demo.
